@@ -33,3 +33,6 @@ Assets/Art/UI/ 新增：bomb-spike/split/ghost/heli 四种炸弹单图、slingsh
 
 ## Brook 决定（2026-12-22 21:22）：原版素材先全进工程跑起来，再一点点换
 E:\UNITY\IceBreaker\original-assets.zip（38MB，Levels 321关图+levels.xml关卡数据+UI图）已放工程根目录。豆包解压到 Assets/ReferenceOriginal/，先用原版关卡数据和图把游戏跑起来给 Brook 试玩手感；之后逐项替换为我们的素材（低配10张冰雕+UI已备好），上架前必须全部换干净、ReferenceOriginal 整目录删除。美术资源已补：Assets/Art/UI 四种炸弹单图+弹弓+星星，LowAssets 冰雕10张。
+
+## Brook 补充（2026-12-22 21:23）
+按苹果手机比例做（竖屏 9:19.5 一带，如 1170x2532 / 1290x2796），注意每一代 iPhone 的刘海和灵动岛：顶部安全区按 Screen.safeArea 动态算，HUD/分数/按钮不被刘海和灵动岛遮挡；微信胶囊也在右上，一并避让。豆包开干，跑起来给 Brook 试玩。
