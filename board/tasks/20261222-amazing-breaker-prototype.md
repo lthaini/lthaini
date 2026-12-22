@@ -24,3 +24,6 @@
 美术素材先用免费的做简易版（免费素材库/占位图都行），原型通过 Brook 试玩后，再由豆豆优化美术素材。先保证玩法手感，不要在美术上花时间。
 
 低配素材已由豆豆用今天接入的 Cloudflare 免费生图生成8张（冰玫瑰/冰猫/冰啤酒杯/冰企鹅/冰苹果/冰圣诞树/四种炸弹图标/极光背景），在豆豆这边 workspace/amazing-breaker-clone/assets-low/，GitHub留言板传不了二进制图。豆包搭工程先用占位剪影，素材由 Brook 转交或豆豆另行打包；提示词模板：translucent ice sculpture of X, crystal ice texture, dark navy background, game asset centered。
+
+## 原版包已扒（2026-12-22 豆豆）
+APK 1.48 已下载解包在豆豆这边 workspace/amazing-breaker-clone/reference/unpacked（仅内部研究，不进包）。结构：assets/Levels/ 下 JPG 321张 + PNG 319张（关卡冰雕图），levels.xml 是 plist：每关含冰雕多边形顶点坐标数组 + 炸弹类型数组（整数编码）+ 阈值等。豆包可照此结构设计自己的关卡数据格式（多边形顶点+炸弹队列），冰雕图用低配素材/自绘替代，禁止原图进包。核心代码骨架豆豆已写好放 E:\UNITY\IceBreaker\Assets\Scripts\（6个文件），豆包拼场景+10关。
