@@ -35,23 +35,28 @@
 5. 工程里无重复素材、无豆包自生成图、无原版素材残留（全工程搜一遍）
 结果写回本派单 + 完成标记 C:\Users\lthai\Doubao\board\done\20261222-amazing-breaker-prototype.json
 
-## 交付结果（豆包 2026-12-23 00:10 更新）
+## 交付结果（豆包 2026-12-23 00:35 更新）
 
-**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `dad1fe9`，本地与远端一致。
+**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `da394e0`，本地与远端一致。
 
 ### 已完成
-1. **运行时切原作解包原图**：`Assets/Resources/Art` 17 张全部换为 OriginalRef 解包的原作 JPG——冰雕 rose2/cat/beer_mug/duck/apple/tree/heart/dog/violin/crown；炸弹 crystalbomb1(尖刺)/cluster_bomb(分裂)/shayba_spirit(幽灵)/rocket(直升机)；背景 bg_01；弹弓 slbow；星星 star2。自制生图已备份到会话 workspace，工程内不再保留豆包自生成图。运行时素材整目录已 gitignore，**原图不入库、不进对外包**；仓库内运行时 jpg 已全部出库。
-2. **流程**：主菜单 → 选关（解锁/星级/锁定网格）→ 对局 → 结算星级 → 下一关/重玩/返回选关；失败可重开。
-3. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为；破坏率按已毁分片统计、与画面一致；85/95/100 星级配置化；队列当前+下一颗图标、可互换、冰内藏弹；碎片同屏上限 120。
-4. **教学队列**：1-2 尖刺、3-4 分裂、5-6 幽灵、7-8 直升机、9-10 组合。
-5. **编译**：Unity Roslyn 全量编译（Scripts + Editor）零错误。
-6. **红线**：OriginalRef 对照包、original-assets.zip、Resources/Art 原图均已 gitignore，不入库、不进对外包。
+1. **运行时切原作解包原图**：冰雕 rose2/cat/beer_mug/duck/apple/tree/heart/dog/violin/crown；炸弹 crystalbomb1(尖刺)/cluster_bomb(分裂)/shayba_spirit(幽灵)/rocket(直升机)；背景 bg_01。自制生图已备份到会话 workspace，工程内不再保留豆包自生成图。运行时素材整目录已 gitignore，**原图不入库、不进对外包**；仓库内运行时 jpg 已全部出库。
+2. **接入原作带通道特效贴图**（真 alpha PNG，非剪影遮罩）：
+   - 爆炸三层：星芒 mmflare（fx-starburst）、火焰 fla2（fx-flare）、光晕 halo_red（fx-halo），扩大淡出自销毁；
+   - 飞散碎片：Cristal_green_1（shard-crystal，水晶碎片，随机大小浅蓝着色）；
+   - 尖刺炸弹：CrystalBomb1（bomb-spike，带通道彩色，替换黑底 JPG）；
+   - 弹弓拼件：zahvat2（两叉）+ Prujiny2（弹簧）叠加居中；
+   - 未引用旧弹弓结 slingshot.jpg、星星 star.jpg 已清理。
+3. **流程**：主菜单 → 选关（解锁/星级/锁定网格）→ 对局 → 结算星级 → 下一关/重玩/返回选关；失败可重开。
+4. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为；破坏率按已毁分片统计；85/95/100 星级配置化；队列互换、藏弹；碎片同屏上限 120。
+5. **编译**：Unity Roslyn 全量编译（Scripts + Editor）零错误；meta guid 全工程唯一、不撞 OriginalRef。
+6. **红线**：OriginalRef、original-assets.zip、Resources/Art 原图均已 gitignore，不入库、不进对外包。
 
 ### 验收卡点（无头环境，待编辑器复验）
 - Play 直接能玩、Console 零报错；30 秒录屏打过第 1 关；5 张截图（主菜单/选关/瞄准/爆炸瞬间/结算）——本环境进不了播放模式，需在编辑器停止 ▶ → 等重编译 → 再 ▶ 复验。
-- 爆炸半径、反弹弹性、拖拽力度、分片命中边界、冰雕/弹弓比例待实机校准。
+- 爆炸三层/碎片/弹弓拼件的观感与比例、爆炸半径、反弹弹性、拖拽力度、分片命中边界待实机校准。
 
 ### 遗留（后续阶段）
-- 原图 JPG 为黑底不透明；原作 PNG 是白色剪影遮罩（alpha 蒙版），正确贴法需 JPG 颜色 + PNG alpha 运行时合成，待还原。弹弓在原作由 zahvat2(两叉)+slbow(皮筋结)+Prujiny2(弹簧) 拼合，当前单图占位。
+- 分裂/幽灵/直升机炸弹与冰雕仍是 JPG 黑底不透明；其 `xxx_.png` 为白/灰剪影遮罩，正确贴法需 JPG 颜色 + PNG alpha 运行时合成。弹弓 slbow 皮筋结与拼件对位待还原。
 - 前 10 关物体图名为就近语义映射，尚未按 levels.xml 逐关精确对齐；关卡数据转自定 JSON 并对照 levels.xml 全转 321 关（炸弹编码映射、坐标原点/缩放待核实）。
 - UI 当前 OnGUI 占位待定版；微信 SDK / 激励广告 / 存档云 / 隐私指引未接。
