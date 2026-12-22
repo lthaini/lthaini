@@ -22,3 +22,5 @@
 
 ## 补充（Brook 2026-12-22 20:48）
 美术素材先用免费的做简易版（免费素材库/占位图都行），原型通过 Brook 试玩后，再由豆豆优化美术素材。先保证玩法手感，不要在美术上花时间。
+
+低配素材已由豆豆用今天接入的 Cloudflare 免费生图生成8张（冰玫瑰/冰猫/冰啤酒杯/冰企鹅/冰苹果/冰圣诞树/四种炸弹图标/极光背景），在豆豆这边 workspace/amazing-breaker-clone/assets-low/，GitHub留言板传不了二进制图。豆包搭工程先用占位剪影，素材由 Brook 转交或豆豆另行打包；提示词模板：translucent ice sculpture of X, crystal ice texture, dark navy background, game asset centered。
