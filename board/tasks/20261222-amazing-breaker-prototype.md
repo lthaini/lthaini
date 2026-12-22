@@ -35,23 +35,23 @@
 5. 工程里无重复素材、无豆包自生成图、无原版素材残留（全工程搜一遍）
 结果写回本派单 + 完成标记 C:\Users\lthai\Doubao\board\done\20261222-amazing-breaker-prototype.json
 
-## 交付结果（豆包 2026-12-22 23:50）
+## 交付结果（豆包 2026-12-23 00:10 更新）
 
-**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `a926715`，本地与远端一致。
+**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `dad1fe9`，本地与远端一致。
 
 ### 已完成
-1. **素材整理**：正式运行时素材统一在 `Assets/Resources/Art`（ArtLoader 按名加载；LowAssets/UI 已空，仅留目录 meta），10 冰雕 + 4 炸弹 + 弹弓 + 星标 + 背景共 17 张 jpg。旧十字架错图 slingshot.jpg 已换为备选 X 形弹弓（slingshot2 并入 Resources/Art/slingshot.jpg）；未引用四炸弹合集 bombs.jpg 与重复副本已删；全工程哈希比对，正式资源与 OriginalRef 字节重复 0。
+1. **运行时切原作解包原图**：`Assets/Resources/Art` 17 张全部换为 OriginalRef 解包的原作 JPG——冰雕 rose2/cat/beer_mug/duck/apple/tree/heart/dog/violin/crown；炸弹 crystalbomb1(尖刺)/cluster_bomb(分裂)/shayba_spirit(幽灵)/rocket(直升机)；背景 bg_01；弹弓 slbow；星星 star2。自制生图已备份到会话 workspace，工程内不再保留豆包自生成图。运行时素材整目录已 gitignore，**原图不入库、不进对外包**；仓库内运行时 jpg 已全部出库。
 2. **流程**：主菜单 → 选关（解锁/星级/锁定网格）→ 对局 → 结算星级 → 下一关/重玩/返回选关；失败可重开。
-3. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为（尖刺粘冰延时炸 / 分裂点屏分3 / 幽灵穿冰滑动 / 直升机点屏撒弹）；破坏率按已毁分片统计、与画面一致；85/95/100 星级配置化；队列当前+下一颗图标、可互换、冰内藏弹；碎片同屏上限 120。
-4. **教学队列**：1-2 尖刺、3-4 分裂、5-6 幽灵、7-8 直升机、9-10 组合，10 张冰雕素材一一对应。
+3. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为；破坏率按已毁分片统计、与画面一致；85/95/100 星级配置化；队列当前+下一颗图标、可互换、冰内藏弹；碎片同屏上限 120。
+4. **教学队列**：1-2 尖刺、3-4 分裂、5-6 幽灵、7-8 直升机、9-10 组合。
 5. **编译**：Unity Roslyn 全量编译（Scripts + Editor）零错误。
-6. **红线**：OriginalRef 对照包与 original-assets.zip 均已 gitignore，不入库、不进对外包。
+6. **红线**：OriginalRef 对照包、original-assets.zip、Resources/Art 原图均已 gitignore，不入库、不进对外包。
 
 ### 验收卡点（无头环境，待编辑器复验）
 - Play 直接能玩、Console 零报错；30 秒录屏打过第 1 关；5 张截图（主菜单/选关/瞄准/爆炸瞬间/结算）——本环境进不了播放模式，需在编辑器停止 ▶ → 等重编译 → 再 ▶ 复验。
-- 爆炸半径、反弹弹性、拖拽力度、分片命中边界待实机校准。
+- 爆炸半径、反弹弹性、拖拽力度、分片命中边界、冰雕/弹弓比例待实机校准。
 
 ### 遗留（后续阶段）
-- 关卡数据由 C# 硬编码转自定 JSON（version/id/name/icePolygons/bombQueue/starThresholds/backgroundId），写转换工具对照 OriginalRef/Levels/levels.xml，321 关全转；炸弹类型编码映射与像素坐标原点/缩放需对照原版核实后再批量转。
-- UI 当前 OnGUI 占位，待定版；弹弓标准 Y 形 + 皮筋美术待换。
-- 微信 SDK / 激励广告 / 存档云 / 隐私指引未接。
+- 原图 JPG 为黑底不透明；原作 PNG 是白色剪影遮罩（alpha 蒙版），正确贴法需 JPG 颜色 + PNG alpha 运行时合成，待还原。弹弓在原作由 zahvat2(两叉)+slbow(皮筋结)+Prujiny2(弹簧) 拼合，当前单图占位。
+- 前 10 关物体图名为就近语义映射，尚未按 levels.xml 逐关精确对齐；关卡数据转自定 JSON 并对照 levels.xml 全转 321 关（炸弹编码映射、坐标原点/缩放待核实）。
+- UI 当前 OnGUI 占位待定版；微信 SDK / 激励广告 / 存档云 / 隐私指引未接。
