@@ -35,9 +35,9 @@
 5. 工程里无重复素材、无豆包自生成图、无原版素材残留（全工程搜一遍）
 结果写回本派单 + 完成标记 C:\Users\lthai\Doubao\board\done\20261222-amazing-breaker-prototype.json
 
-## 交付结果（豆包 2026-12-23 00:35 更新）
+## 交付结果（豆包 2026-12-23 00:50 更新）
 
-**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `da394e0`，本地与远端一致。
+**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 Match3）；私有远程 `lthaini/IceBreaker`，main @ `a00e12c`，本地与远端一致。
 
 ### 已完成
 1. **运行时切原作解包原图**：冰雕 rose2/cat/beer_mug/duck/apple/tree/heart/dog/violin/crown；炸弹 crystalbomb1(尖刺)/cluster_bomb(分裂)/shayba_spirit(幽灵)/rocket(直升机)；背景 bg_01。自制生图已备份到会话 workspace，工程内不再保留豆包自生成图。运行时素材整目录已 gitignore，**原图不入库、不进对外包**；仓库内运行时 jpg 已全部出库。
@@ -47,10 +47,11 @@
    - 尖刺炸弹：CrystalBomb1（bomb-spike，带通道彩色，替换黑底 JPG）；
    - 弹弓拼件：zahvat2（两叉）+ Prujiny2（弹簧）叠加居中；
    - 未引用旧弹弓结 slingshot.jpg、星星 star.jpg 已清理。
-3. **流程**：主菜单 → 选关（解锁/星级/锁定网格）→ 对局 → 结算星级 → 下一关/重玩/返回选关；失败可重开。
-4. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为；破坏率按已毁分片统计；85/95/100 星级配置化；队列互换、藏弹；碎片同屏上限 120。
-5. **编译**：Unity Roslyn 全量编译（Scripts + Editor）零错误；meta guid 全工程唯一、不撞 OriginalRef。
-6. **红线**：OriginalRef、original-assets.zip、Resources/Art 原图均已 gitignore，不入库、不进对外包。
+3. **文档同步**：项目总览、原型交付说明、复刻方案、工程说明与微信避坑已按原型对照阶段口径更新（素材来源、真 alpha 特效、反弹材质、目录结构、遗留项），随 `a00e12c` 入库。
+4. **流程**：主菜单 → 选关（解锁/星级/锁定网格）→ 对局 → 结算星级 → 下一关/重玩/返回选关；失败可重开。
+5. **玩法**：弹弓拖拽瞄准线、无重力撞墙反弹；四炸弹行为；破坏率按已毁分片统计；85/95/100 星级配置化；队列互换、藏弹；碎片同屏上限 120。
+6. **编译**：Unity Roslyn 全量编译（Scripts + Editor）零错误；meta guid 全工程唯一、不撞 OriginalRef。
+7. **红线**：OriginalRef、original-assets.zip、Resources/Art 原图均已 gitignore，不入库、不进对外包。
 
 ### 验收卡点（无头环境，待编辑器复验）
 - Play 直接能玩、Console 零报错；30 秒录屏打过第 1 关；5 张截图（主菜单/选关/瞄准/爆炸瞬间/结算）——本环境进不了播放模式，需在编辑器停止 ▶ → 等重编译 → 再 ▶ 复验。
