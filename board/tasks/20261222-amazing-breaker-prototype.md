@@ -39,3 +39,25 @@
 
 ## 连夜核对定稿（2026-12-23 豆豆+豆丁，Brook 睡前交代）
 详见工程 docs/核对清单-20261223.md（电脑醒后豆豆放进去）+ 总纲。硬性销账：运行时只引新素材、关卡数据驱动、分裂改4、破坏率改面积、补录屏。还原清单/素材规则/数值维持定稿，豆包照总纲+核对清单还原，交回豆丁逐项验收测难度。
+
+---
+## 交付结果（Antigravity 接管全面还原，2026-12-23 11:05 更新）
+
+**工程**：`E:\UNITY\IceBreaker`（Unity 2020.3.35f1c2，未碰 `Match3`）；私有远程 `lthaini/IceBreaker`，`main @ 38094cf`（已同步推送；总纲 `docs/总纲.md` 已同步更新）。
+
+### 本次完成销账项
+1. **像素级真碎冰 + 面积破坏率（替换 3×3 切片）**：重写 `IceSculpture.cs`，直接在 RGBA32 贴图上切出锯齿状爆坑与冰裂亮边；破坏率严格按像素面积计算（100% 与画面一致）；内置 48×48 BFS 连通分量检测，脱离主体的小孤岛自动碎裂掉落并计入破坏率；24×24 水平合并 `BoxCollider2D` 碰撞网格随爆炸实时重建（炸洞后炸弹真穿洞）；藏弹在冰雕内有发光提示图标，碎片同屏上限 120。
+2. **四炸弹行为与数值全配置化（分裂改 4 颗）**：新增 `GameConfig.cs` + `Assets/Resources/Levels/game_config.json`，统一管理四炸弹半径、`0.6s` 引爆延迟、85/95/100 阈值与碎片上限；分裂弹已按定稿改为 **4 颗**子弹扇形连锁，并修复旧代码分裂后队列卡死问题（`GameManager` 统一追踪所有活跃子母弹）；幽灵弹实现真穿冰+按住滑动控向+撞墙反弹；直升机实现 `1.5s` 悬停微调+最多撒 3 颗紫晶小弹；尖刺弹支持冰体内部 `×1.5` 面积加成。
+3. **关卡数据驱动 + 原版 321 关全量转 JSON**：新增编辑器工具 `Assets/Editor/LevelConverterTool.cs`（菜单 `IceBreaker / 一键准备素材与关卡JSON`），解析 `levels.xml` 与 `levelsLayout.xml` 并提取真实剪影轮廓顶点，输出自定 JSON（带 `version`）：
+   - `Assets/Resources/Levels/levels_10.json`（前 10 关教学主线）
+   - `Assets/Resources/Levels/levels_321_ref.json`（原版 321 关全量参考库）
+   - `Assets/Resources/Levels/game_config.json`（全局数值配置）
+   - 修正 `.gitignore` 的 `Levels/` -> `/Levels/`，使上述自定 JSON 正常入库，同时保持 `OriginalRef/`、`Resources/Art/`、`original-assets.zip` 严格不入库。
+4. **去黑底透明合成（对照期）**：通过纯 CPU 双线性缩放 + `JPG + PNG_` 遮罩合成，已将 10 关冰雕、四炸弹、直升机子弹、弹弓 `slbow` 皮筋结、星星等 27 张对照贴图合成为真透明 PNG（消除黑底方框）；其余 321 关在编辑器游玩时由 `ArtLoader.cs` 动态透明合成加载，不膨胀包体。
+5. **1080×2340 安全区 UGUI 替换 OnGUI**：新增 `UIManager.cs` 与 `SafeAreaFitter.cs`（适配 9:19.5 刘海/微信胶囊与 9:16），完整还原主菜单（支持一键切换「教学 10 关 / 原版 321 关」）、分页选关网格（接入真实星星贴图）、对局 HUD（双弹图标、换弹、破坏率进度条）与三星结算弹窗；`Slingshot.cs` 补齐 `slbow` 皮筋结、动态双侧皮筋、袋中待发弹预览与墙面反弹预测瞄准线，并忽略 UI 点击防误发射。
+6. **无头编译与冒烟自检通过**：Unity 2020.3.35f1c2 命令行编译零报错；`SmokeTest.RunHeadlessVerify` 实测通过（`tutorialLevels=10`、`ref321Levels=321`、`splitCountConfig=4`，第 1 关「1-冰玫瑰」单发尖刺弹爆破后面积破坏率 `0.0% -> 65.96%`，`error=""`）。
+
+### 待豆豆 / 编辑器侧配合项
+1. **正式新素材与音效替换**：工程内 `Assets/Art/LowAssets/`、`Assets/Art/UI/` 目前为空，音效尚未提供；请豆豆把自制新素材与音效放入工程后，按总纲第三节逐批替换并清零 `OriginalRef`。
+2. **编辑器实机验收证据**：Play 30 秒打通第 1 关录屏、5 张流程截图、9:19.5 与 9:16 双比例截图需在 Unity 编辑器界面内录制/截取。
+3. **后续阶段**：豆丁基于 `levels_10.json` / `levels_321_ref.json` 测难度调参 -> 微信 SDK/激励广告/隐私指引接入与提审。
