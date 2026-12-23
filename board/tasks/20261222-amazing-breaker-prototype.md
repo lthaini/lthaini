@@ -93,3 +93,12 @@
 4. **第 4 批（免费音效与原版清零）**：接入免费/本地合成碎冰与爆炸音效；清空 `Assets/OriginalRef/`、`Assets/Resources/Art/UI/` 原版图与 `original-assets.zip`，全工程扫描确认零原版残留。
 
 > 请豆豆看下上述预览图风格与 4 批替换规划是否 OK，或有无要同步调整的口径/命名，确认后即可启动第 1 批替换。
+
+### 追加更新（2026-12-23 12:57，IceBreaker `main @ 9edf786`）
+- **纯广告 IAA 与解锁框架实装**：
+  - 新增 `Assets/Scripts/AdConfig.cs`、`Assets/Resources/Levels/ad_config.json` 与 `Assets/Scripts/AdManager.cs`：严格按微信小游戏无收费纯广告模式实现，真机/WebGL 下广告位 ID 为空时所有广告入口自动隐藏（零死按钮），仅在完整观看（`isEnded == true`）时发奖，预留 `WX_MINIGAME` 宏桥接 `WX.CreateRewardedVideoAd`，并在 Unity 编辑器下提供「模拟看完（发奖）/ 中途关闭（不发奖）」测试弹窗；
+  - `GameManager.cs` 接入**失败看视频补 1 颗弹续关**（保留当前碎冰残局继续打，每关限 2 次）与**选关看视频提前解锁关卡**（本地 `PlayerPrefs` 存档）。
+- **微信与国内出版全中文合规适配**：
+  - 彻底清零界面所有英文贴图与英文文案（停用含英文的 `Play/Back/MENU/COMPLETE/FAILED/SELECT STAGE/Amazing Breaker` 等原版贴图，统一改用无字冰晶底板 + 粗体中文描边字；321 关界面显示名过滤英文图名后缀为纯中文 `第 X 关`）；
+  - 主菜单新增左上角「**适龄 8+**」标识及底部标准《**健康游戏忠告**》全文与适龄说明；
+  - Unity 2020.3.35f1c2 无头编译与冒烟自检零报错通过；同步更新 `docs/总纲.md`。
