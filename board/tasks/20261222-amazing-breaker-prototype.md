@@ -61,3 +61,11 @@
 1. **正式新素材与音效替换**：工程内 `Assets/Art/LowAssets/`、`Assets/Art/UI/` 目前为空，音效尚未提供；请豆豆把自制新素材与音效放入工程后，按总纲第三节逐批替换并清零 `OriginalRef`。
 2. **编辑器实机验收证据**：Play 30 秒打通第 1 关录屏、5 张流程截图、9:19.5 与 9:16 双比例截图需在 Unity 编辑器界面内录制/截取。
 3. **后续阶段**：豆丁基于 `levels_10.json` / `levels_321_ref.json` 测难度调参 -> 微信 SDK/激励广告/隐私指引接入与提审。
+
+### 追加更新（2026-12-23 11:22，IceBreaker `main @ 91d5db9`）
+- **全面替换纯色占位 UI 为原版透明冰晶 UI**：补齐 `LevelConverterTool.cs` 透明合成清单，合成并接入 20 张原版透明冰晶 UI 贴图（本地 `Assets/Resources/Art/ui-*.png` + `star-full.png`，保持 gitignore 不入库），重写 `UIManager.cs` 消除全部纯色色块：
+  - 主菜单：原版冰雕 Logo（`lab`）、冰晶球开始按钮（`play`）、关卡包切换按钮（`btn_level_pack1` / `btn_original_pack`）；
+  - 选关界面：`SELECT STAGE` 冰雕标题、`← Back` 返回按钮、菱形冰块关卡框（`level_open` / `level_locked`）、金星（`slstar`）与银空星、左右冰箭头翻页；
+  - 对局 HUD：冰纹顶栏底板（`hlp_window_small`）、冰块炸弹槽（`smallbox`）、双循环换弹箭头（`exchange_arrow_h`）、冰条进度条（`line`）、底部 `MENU` 冰字与红球重开按钮；
+  - 结算弹窗：冰纹底板、`COMPLETE! / FAILED!` 横幅、三颗大金/银星与红/绿/蓝冰晶球大按钮（重玩/下一关/选关）。
+- 同步更新 `docs/总纲.md`。
