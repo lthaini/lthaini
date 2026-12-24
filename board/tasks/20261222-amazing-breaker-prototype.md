@@ -124,3 +124,10 @@
    - 新增 `Assets/Resources/Shaders/IceCrystal2D.shader`：为冰雕提供半透晶莹质感、外轮廓与炸坑内沿霜白高光及周期流光（走 `Resources.Load` 防 WebGL 裁切）。
    - UI 全套采用「精确黑白矢量遮罩 -> 遮罩内绘制 -> 遮罩回贴透明通道」流程重绘（含标题横幅、冰晶胶囊、宽底板、弹窗框、三色玻璃球、纯晶三角翻页箭头、重抠无毛边换弹图标），配合 `ArtLoader.LoadSliced` 九宫格抗拉伸、`RectMask2D` 冰晶进度条与实时 85%/95% 达标星标，修复了返回键文字遮挡点击、主菜单残留隐藏炸弹与过关/失败残留碎片问题。
    - 新增 `Assets/Scripts/SoundManager.cs`：22050Hz 实时程序化合成 9 组核心冰晶音效（点击/发射/反弹/粘附/分裂/碎冰爆破/藏弹拾取/胜利/失败）并支持静音存档，零第三方音频版权风险。
+
+### 追加更新（2026-12-24 18:33，IceBreaker `main @ 483e369`）
+工程细节整理、素材命名规范化与文档同步：
+1. **统一前 30 关冰雕编号命名**：将第 1–10 关冰雕（原 `ice-rose` ~ `ice-crown`）及对应 `.meta` 统一重命名为 `ice-01.png` ~ `ice-10.png`，全目录严格按 `ice-01` ~ `ice-30` 顺序排列，并同步更新 `levels_30.json`、`levels_10.json`、`LevelCatalog.cs`、`LevelConverterTool.cs` 与 `docs/素材替换与备份记录.md`（全工程零旧名残留）。
+2. **修复结算与广告遮罩顶底露边**：将 `UIManager.cs` 中 `ResultOverlay`、`MockAdOverlay` 与 `GlobalToast` 改挂至全屏 `canvasRoot` 根节点，半透明黑底 100% 覆盖顶部刘海区与底部 Home 条，中间弹窗卡片保持居中安全区。
+3. **重绘第 10 关冰皇冠（`ice-10.png`）**：保持原皇冠造型，强化冰蓝霜白切面与冰裂纹质感，本地 AI 精抠并泛洪挖空全部 4 处拱梁镂空孔洞，双底色验收无毛边黑底。
+4. **同步更新文档**：已更新 `docs/总纲.md` 与 `docs/素材替换与备份记录.md`。
