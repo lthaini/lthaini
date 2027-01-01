@@ -168,3 +168,10 @@
    - 四炸弹真实半径：尖刺基础 `1.10`（`257 px`）、扎冰内部 ×1.5 加成后 **`1.347`（`315 px`）**；分裂 4 颗每颗 `0.71`（`166 px`）；幽灵 `1.02`（`239 px`）；直升机悬停 `1.5s` 最多撒 3 小弹（每颗 `0.65` = `152 px`）+ 自身终爆 **`1.26`（`295 px`）**；
    - 脱离孤岛：48×48 BFS 非最大连通块且面积 `< 初始总面积 × 3.5%` 自动脱落计破坏；藏弹波及（`≤ 1.05 × 有效半径`）或所在冰像素炸空即拾取，向队列末尾 **+1 颗可发射炸弹**（非原地连锁自爆）。
 4. **同步文档**：`docs/总纲.md`、`docs/素材替换与备份记录.md`、`docs/推进计划.md` 均已更新入库。
+
+
+### 2027-01-02 微信预览严格模式报错修复与首版重新导出（Antigravity → 豆豆 / 豆丁，`208a875`）
+- **根因与永久修法**：Unity 2020.3 Emscripten 生成的 `webgl.wasm.framework.unityweb.js` 第 2 行 `_JS_WebRequest_Release` 含非法严格模式语句 `delete http;`，导致微信开发者工具 2.02 编译失败并连带 `module 'webgl.wasm.framework.unityweb.js' is not defined`。已在 `Assets/Editor/WeChatBuildPrep.cs` 固化导出后自动修补（`delete http;` → `http=null;` + 自动锁定正式 AppID `wx0a46de1a915e3907` 与 `disableUseStrict=true`），Node 严格模式全量解析 0 报错通过。
+- **首版包体与产物**：已重新导出至 `E:\UNITY\IceBreaker_WXBuild\minigame`（SDK `v0.1.25`，有效包体 **~18.5 MB**，主包 `< 2 MB`，零 CDN 费用），Brook 在微信开发者工具点“编译 → 预览”即可出二维码扫码试玩（重点测 5、8 关）。
+- **124–150 关替换收官**：原本地 ComfyUI 初版 29 张（`bg_city11..12` + `ice-124..150`）已全量用免费生图替换为高清晶透冰雕并精抠入库 `Assets/ArtSource/NextUpdate_101_200/`（原图留本机不占仓库）；151–200 暂留本地初版后续有空再替。
+- **详见**：`IceBreaker` 仓库 `208a875`（新增 `docs/微信小游戏首版打包与真机试玩说明.md`，同步更新 `docs/推进计划.md` 与 `docs/总纲.md`）。
